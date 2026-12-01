@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grillion</title>
+  <meta name="description" content="A daily monke trivia game. Name rare answers to score big.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="leaves" aria-hidden="true"></div>
+
+  <main id="app">
+    <!-- HOME -->
+    <section id="screen-home" class="screen active">
+      <h1 class="logo">Grillion</h1>
+      <p class="tagline">Name the answer nobody else thinks of.</p>
+
+      <div class="card menu">
+        <button id="btn-daily" class="btn big">Daily Puzzle <span id="daily-num"></span></button>
+        <p id="daily-status" class="muted small"></p>
+        <button id="btn-practice" class="btn big alt">Unlimited Practice</button>
+        <button id="btn-how" class="btn ghost">How to play</button>
+      </div>
+
+      <div class="card stats" id="stats"></div>
+    </section>
+
+    <!-- HOW TO PLAY -->
+    <section id="screen-how" class="screen">
+      <div class="card">
+        <h2>How to play</h2>
+        <ol class="rules">
+          <li>You get <b>7 prompts</b>, like "Name a Gorilla Tag map".</li>
+          <li>You have <b>25 seconds</b> and <b>one answer</b> per prompt.</li>
+          <li>Common answers score a little. <b>Rare answers score a lot</b> (up to 100).</li>
+          <li>Answer fast for a <b>speed bonus</b> of up to +10.</li>
+          <li>Wrong answers and running out of time score 0.</li>
+        </ol>
+        <div class="tiers">
+          <span class="tier t-common">Common</span>
+          <span class="tier t-uncommon">Uncommon</span>
+          <span class="tier t-rare">Rare</span>
+          <span class="tier t-epic">Epic</span>
+          <span class="tier t-legendary">Legendary</span>
+        </div>
+        <p class="muted small">The daily puzzle is the same for everyone and can only be played once a day. Practice mode is unlimited.</p>
+        <button class="btn" data-go="home">Got it</button>
+      </div>
+    </section>
+
+    <!-- PLAY -->
+    <section id="screen-play" class="screen">
+      <div class="play-top">
+        <span id="round-label" class="pill"></span>
+        <span id="score-label" class="pill">0 pts</span>
+      </div>
+      <div class="timer"><div id="timer-bar"></div></div>
+      <div class="card prompt-card">
+        <p id="mode-label" class="muted small"></p>
+        <h2 id="prompt-text"></h2>
+
+        <form id="answer-form" autocomplete="off">
+          <input id="answer-input" type="text" maxlength="40" placeholder="Type your answer…" aria-label="Your answer">
+          <button class="btn" type="submit">Lock in</button>
+        </form>
+
+        <div id="reveal" class="reveal hidden">
+          <div id="reveal-main"></div>
+          <div id="reveal-rare"></div>
+          <button id="btn-next" class="btn">Next</button>
+        </div>
+      </div>
+      <p id="time-left" class="muted small center"></p>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="screen-results" class="screen">
+      <div class="card">
+        <p id="results-mode" class="muted small center"></p>
+        <h2 class="center">Final score</h2>
+        <p id="results-score" class="final-score"></p>
+        <p id="results-rank" class="center"></p>
+        <div id="results-grid" class="grid-emoji"></div>
+        <ul id="results-list" class="results-list"></ul>
+        <div class="row">
+          <button id="btn-share" class="btn">Copy result</button>
+          <button id="btn-again" class="btn alt">Practice again</button>
+        </div>
+        <button class="btn ghost" data-go="home">Home</button>
+        <p id="share-msg" class="muted small center"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="muted small center">Grillion is a fan-made trivia game and is not affiliated with Another Axiom or Krillion.</footer>
+
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
