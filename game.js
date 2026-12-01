@@ -108,6 +108,7 @@
       }
     }
     // forgive small typos
+    if (cat.exact) return null;
     const allowed = k.length >= 9 ? 2 : k.length >= 5 ? 1 : 0;
     if (!allowed) return null;
     let best = null, bestD = allowed + 1;
